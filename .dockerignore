@@ -1,0 +1,16 @@
+node_modules
+.next
+out
+.git
+.env
+.env.*
+!.env.example
+.vscode
+.idea
+coverage
+dist
+build
+.gitignore
+README.md
+Dockerfile
+.env.local 

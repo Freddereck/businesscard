@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+# Обновите ссылку на ваш домен
+Sitemap: https://example.com/api/sitemap.xml

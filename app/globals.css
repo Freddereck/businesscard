@@ -1,0 +1,282 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+/* Фиксим скролл */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-y: auto;
+  overflow-x: hidden;
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+}
+
+#root {
+  position: relative;
+}
+
+/* Стилизация скроллбара */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+@keyframes gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+body {
+  @apply min-h-screen text-white relative;
+  background: linear-gradient(
+    130deg,
+    rgb(0, 0, 0) 0%,
+    rgb(17, 24, 39) 25%,
+    rgb(13, 15, 45) 50%,
+    rgb(17, 24, 39) 75%,
+    rgb(0, 0, 0) 100%
+  );
+  background-size: 200% 200%;
+  animation: gradient 15s ease infinite;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(30, 58, 138, 0.15) 0%,
+    rgba(0, 0, 0, 0) 50%
+  );
+}
+
+.glass-effect {
+  @apply backdrop-blur-sm bg-white/5 border border-white/10;
+}
+
+.section-title {
+  @apply text-3xl sm:text-4xl md:text-5xl font-bold text-center 
+         bg-gradient-to-r from-blue-500 to-purple-500 
+         text-transparent bg-clip-text mb-8 sm:mb-12;
+}
+
+.card {
+  @apply glass-effect rounded-lg p-4 sm:p-6 transition-all duration-300 
+         hover:bg-white/10 w-full;
+}
+
+.button-primary {
+  @apply px-4 sm:px-6 py-2 sm:py-3 rounded-lg 
+         bg-gradient-to-r from-blue-600 to-blue-800 
+         hover:from-blue-700 hover:to-blue-900 
+         transition-all duration-300 text-white font-medium 
+         shadow-lg shadow-blue-500/20 text-sm sm:text-base;
+}
+
+.button-secondary {
+  @apply px-4 sm:px-6 py-2 sm:py-3 rounded-lg glass-effect
+         hover:bg-white/10 transition-all duration-300 
+         text-white font-medium text-sm sm:text-base;
+}
+
+@layer base {
+  body {
+    @apply bg-black text-white min-h-screen;
+  }
+
+  h1 {
+    @apply text-4xl sm:text-5xl md:text-6xl font-bold;
+  }
+
+  h2 {
+    @apply text-3xl sm:text-4xl md:text-5xl font-bold;
+  }
+
+  h3 {
+    @apply text-2xl sm:text-3xl font-bold;
+  }
+}
+
+@layer components {
+  .container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+    width: 100% !important;
+  }
+
+  .nav-link {
+    @apply text-gray-300 hover:text-white transition-colors duration-200 text-sm sm:text-base;
+  }
+
+  .section {
+    @apply py-12 sm:py-16 md:py-20 lg:py-24 w-full overflow-hidden;
+  }
+
+  .input {
+    @apply w-full px-4 py-2 bg-gray-800/50 backdrop-blur-sm rounded-lg 
+           border border-gray-700/50 text-white placeholder-gray-400
+           focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent;
+  }
+
+  .textarea {
+    @apply input min-h-[150px] resize-none;
+  }
+
+  .timeline-item {
+    @apply relative pl-8 pb-8 border-l-2 border-blue-500;
+  }
+
+  .timeline-dot {
+    @apply absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-blue-500;
+  }
+
+  .modal {
+    @apply fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-50;
+  }
+
+  .modal-content {
+    @apply bg-gray-900 rounded-lg p-4 sm:p-6 md:p-8 max-w-2xl w-full mx-4 border border-gray-800;
+  }
+
+  .project-card {
+    @apply bg-white/5 backdrop-blur-lg rounded-2xl p-4 sm:p-6 border border-white/10 cursor-pointer relative;
+    @apply hover:bg-white/10 transition-all duration-300;
+  }
+
+  .project-status {
+    @apply px-3 py-1 rounded-full text-xs;
+  }
+
+  .project-status-active {
+    @apply bg-green-500/20 text-green-400;
+  }
+
+  .project-status-frozen {
+    @apply bg-yellow-500/20 text-yellow-400;
+  }
+
+  .project-status-inactive {
+    @apply bg-red-500/20 text-red-400;
+  }
+
+  .project-icon {
+    @apply w-12 h-12 rounded-lg flex items-center justify-center mb-4;
+  }
+
+  .social-icon {
+    @apply w-10 h-10 rounded-full flex items-center justify-center 
+           bg-white/5 hover:bg-white/10 transition-all duration-300
+           border border-white/10 hover:border-white/20;
+  }
+
+  .social-icon svg {
+    @apply w-5 h-5 text-gray-300 hover:text-white transition-colors duration-200;
+  }
+
+  .grid-cards {
+    @apply grid gap-4 sm:gap-6 md:gap-8
+           grid-cols-1 sm:grid-cols-2 lg:grid-cols-3;
+  }
+
+  .grid-cards-2 {
+    @apply grid gap-4 sm:gap-6 md:gap-8
+           grid-cols-1 md:grid-cols-2;
+  }
+}
+
+/* Медиа-запросы для мобильных устройств */
+@media (max-width: 640px) {
+  .container {
+    @apply px-4;
+  }
+
+  .section {
+    @apply py-8;
+  }
+
+  .nav-links {
+    @apply flex-col space-y-2;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  .project-grid {
+    @apply grid-cols-2;
+  }
+}
+
+@media (min-width: 1025px) {
+  .project-grid {
+    @apply grid-cols-3;
+  }
+}
+
+/* Анимации для интерактивных элементов */
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: none; }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  animation: shimmer 2s infinite;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.8s cubic-bezier(0.4,0,0.2,1) both;
+}
